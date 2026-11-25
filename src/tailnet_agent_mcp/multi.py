@@ -9,7 +9,7 @@ looked up across all running tailnets.
 Safety model (same as tailnet-agent-mcp)
 * Discovery/diagnostics are read-only.
 * run_command / push_file / pull_file need `exec = true` + `ssh_user` for that device in the
-  config. Claude never edits that config or guesses usernames; it is the human's gate.
+  config. The assistant never edits that config or guesses usernames; it is the human's gate.
 * Joining a tailnet needs a human to approve the login URL once (tailnet_up returns it).
 * Remote commands use ssh in BatchMode with a ProxyCommand through that tailnet's daemon.
 

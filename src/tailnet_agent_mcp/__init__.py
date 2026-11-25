@@ -73,7 +73,7 @@ def _load_config() -> dict[str, Any]:
 
 
 def _cfg() -> dict[str, Any]:
-    # Re-read on every call so edits apply without restarting Claude.
+    # Re-read on every call so edits apply without restarting the assistant.
     return _load_config()
 
 
