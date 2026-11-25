@@ -1,0 +1,22 @@
+# tailnet-agent-mcp config: copy to ~/.config/tailnet-agent-mcp/config.toml
+# Re-read on every tool call; no restart needed after edits.
+
+tailnet = "example.org.github"  # tools refuse to act if the active Tailscale profile differs
+profile_id = "ab12"             # shown in the "switch with" hint
+
+[defaults]
+ssh_port = 22
+exec = false                    # run_command / push_file / pull_file are off unless enabled per device
+
+# Enable remote access per device. Auth is Tailscale SSH identity (if the tailnet's SSH policy
+# allows this user) or your normal SSH keys. Never store passwords here.
+#
+# [devices.build-server]
+# ssh_user = "deploy"
+# exec = true
+# notes = "CI host"
+#
+# [devices.my-laptop]           # Windows: needs the OpenSSH Server feature enabled
+# ssh_user = "someuser"
+# exec = true
+# identity_file = "~/.ssh/id_ed25519"

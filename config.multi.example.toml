@@ -1,0 +1,21 @@
+# multi-tailnet config -> ~/.config/multi-tailnet/config.toml (re-read on every call)
+# One userspace tailscaled per tailnet; it never touches the system tailscaled or its active profile.
+
+[defaults]
+ssh_port = 22
+exec = false            # run_command / push_file / pull_file are off unless enabled per device
+
+[tailnets.home]
+name = "home.example.github"      # expected tailnet name; guards against logging in to the wrong one
+hostname = "agent"                # node name this machine takes on that tailnet
+socks_port = 1081                 # local SOCKS5 port of this tailnet's daemon (unique per tailnet)
+
+[tailnets.lab]
+name = "lab.example.com"
+hostname = "agent"
+socks_port = 1082
+
+# Enable remote access per device (the human's gate; no passwords here):
+# [tailnets.home.devices.my-server]
+# ssh_user = "admin"
+# exec = true
